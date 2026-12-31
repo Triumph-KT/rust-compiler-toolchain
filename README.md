@@ -1,9 +1,11 @@
 # SilikC
 
-A Rust compiler written from scratch in Rust, with its own type checker, borrow checker, optimiser, register allocator,
-code generators, linkers and WebAssembly writer. It uses no LLVM and no Cranelift. It builds an entire operating system
-([SilikOS](https://github.com/Triumph-KT/rust-microkernel-operating-system)) and is the back end of the
-[SilikLang](https://github.com/Triumph-KT/compiled-programming-language) language.
+A Rust compiler written in Rust, with its own front end, MIR, type checker, back ends and linkers. It uses no LLVM and no
+Cranelift. It builds on rowan (syntax trees), salsa (incremental queries), ena (unification), polonius-engine (borrow
+solving), egg (rewrites), iced-x86 (x86 encoding) and wasm-encoder. Parts are rewritten from the design of
+rust-analyzer, rustc's lexer and float library, and regalloc2. It builds an entire operating system
+([SilikOS](https://github.com/Triumph-KT/rust-microkernel-operating-system)) and is the back end of
+[SilikLang](https://github.com/Triumph-KT/compiled-programming-language).
 
 **Demo video:** coming soon
 
@@ -14,7 +16,7 @@ A working compiler for a large subset of stable Rust, developed between 2026-11-
 compiler). It is not a drop-in `rustc`.
 - Proven: it compiled the whole x86-64 server image of an operating system, including a TLS stack with its large
   dependency tree, and that image booted and served HTTPS (2026-11-19).
-- Conformance (2026-11-19): upstream spec suite 50 of 50 (it covers five chapters only), own suite 337 of 339, 84 feature
+- Conformance (2026-11-19): lccc-project/rust-spec-conformance 50 of 50 (it covers five chapters only), own suite 337 of 339, 84 feature
   probes 82 passing, component-model tests 15 of 15. No compiler crash or hang in any of the 473 tests.
 - Known failures: an `async fn` borrow case, a subslice error-count case, and thread synchronisation in the probes at that
   date.
